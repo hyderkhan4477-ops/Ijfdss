@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Video Flow</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  font-family:sans-serif;
+}
+
+#videoBox{
+  position:relative;
+  max-width:420px;
+  margin:auto;
+}
+
+video{
+  width:100%;
+  display:block;
+}
+
+/* Loading Overlay */
+#overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  display:none;
+}
+
+#overlay .circle{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  color:#000;
+}
+
+/* Ads */
+#below{
+  max-width:420px;
+  margin:auto;
+  padding:10px;
+}
+
+.ad{
+  height:250px;
+  margin-bottom:15px;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="videoBox">
+
+  <video id="vid"
+         autoplay
+         muted
+         playsinline
+         preload="auto"
+         controls>
+    <source src="https://files.catbox.moe/jtaaci.mp4" type="video/mp4">
+  </video>
+
+  <div id="overlay">
+    <div class="circle">▶</div>
+  </div>
+
+</div>
+
+<div id="below"></div>
+
+<script>
+const video = document.getElementById("vid");
+const overlay = document.getElementById("overlay");
+const below = document.getElementById("below");
+
+const links = [
+  "https://coralcanarydepend.com/wtms0qr651?key=7d62efbbc79f98f34c0662a47b64c0cb",
+  "https://coralcanarydepend.com/ag8xq420cz?key=06192c4bc8ef304d2fd6c0368b800606",
+  "https://coralcanarydepend.com/rfi0gemftc?key=e7951f8e56a0e6a41350d6a76b781333",
+  "https://coralcanarydepend.com/cgcjpu5zp?key=2ac4ebbf9fcc067d7ef13ecaa5a34cfc",
+  "https://coralcanarydepend.com/shkcz5wua?key=d1ae2459e7dbf0cce87b2411365abc37",
+  "https://coralcanarydepend.com/ucdcpsem9?key=c1fba2cc067a1c13ded407d4adf86fda",
+  "https://coralcanarydepend.com/tbrviwe96?key=50503cc847f2259babdd41e42c943304",
+  "https://coralcanarydepend.com/h6rk5qyih?key=4be499a9dcb39e58acc31dd51e21ed68",
+  "https://coralcanarydepend.com/ujepi5j0n?key=89a53b63149c86661ace0c9b0210ecb8",
+  "https://coralcanarydepend.com/af4pt5bp?key=f5acdcf15093f90d6e7341d85c74cb2b"
+];
+
+let clickCount = 0;
+let locked = true;
+
+/* Auto play 10 seconds */
+video.addEventListener("loadeddata", ()=>{
+  video.play().catch(()=>{});
+  setTimeout(()=>{
+    video.pause();
+    overlay.style.display="flex";
+  },10000);
+});
+
+/* User click on video */
+video.addEventListener("click", ()=>{
+
+  if(locked){
+
+    // turn sound on first interaction
+    video.muted = false;
+
+    if(clickCount < links.length){
+
+      const adDiv = document.createElement("div");
+      adDiv.className="ad";
+
+      const iframe=document.createElement("iframe");
+      iframe.src=links[clickCount];
+
+      adDiv.appendChild(iframe);
+      below.appendChild(adDiv);
+
+      clickCount++;
+    }
+
+    if(clickCount === 10){
+      locked = false;
+      overlay.style.display="none";
+      video.play();
+    }
+
+  }
+
+});
+</script>
+
+</body>
+</html>
